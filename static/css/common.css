@@ -1,0 +1,92 @@
+:root {
+    color-scheme: light dark;
+
+    --light-bg-primary-color: #fff;
+    --light-bg-primary-border-color: hsl(from var(--light-bg-primary-color) h s calc(l * 0.85));
+    --dark-bg-primary-color: #000;
+    --dark-bg-primary-border-color: hsl(from var(--light-bg-primary-color) h s calc(l * 1.2));
+
+    --bg-primary-color: light-dark(var(--light-bg-primary-color), var(--dark-bg-primary-color));
+    --bg-primary-border-color: light-dark(var(--light-bg-primary-border-color), var(--dark-bg-primary-border-color));
+
+    --light-bg-secondary-color: #ddd;
+    --light-bg-secondary-border-color: hsl(from var(--light-bg-secondary-color) h s calc(l * 0.7));
+    --dark-bg-secondary-color: #333;
+    --dark-bg-secondary-border-color: hsl(from var(--light-bg-secondary-color) h s calc(l * 1.3));
+
+
+    --bg-secondary-color: light-dark(var(--light-bg-secondary-color), var(--dark-bg-secondary-color));
+    --bg-secondary-border-color: light-dark(var(--light-bg-secondary-border-color), var(--dark-bg-secondary-border-color));
+
+    --light-nav-active-bg-color: #ff8;
+    --dark-nav-active-bg-color: hsl(from var(--light-nav-active-bg-color) h calc(s * 0.5) calc(l * 0.5));
+    --nav-active-bg-color: light-dark( var(--light-nav-active-bg-color), var(--dark-nav-active-bg-color));
+
+    --light-nav-fg-color: blue;
+    --dark-nav-fg-color: hsl(from var(--light-nav-fg-color) h calc(s * 0.85) calc(l * 1.25));
+    --nav-fg-color: light-dark( var(--light-nav-fg-color), var(--dark-nav-fg-color));
+
+    --nav-active-fg-color: var(--nav-fg-color);
+
+    --light-fg-primary-color: #333;
+    --dark-fg-primary-color: #ddd;
+    --fg-primary-color: light-dark(var(--light-fg-primary-color), var(--dark-fg-primary-color));
+}
+
+/* Force light and dark mode, to be toggled by the user. */
+html[data-theme="light"] {
+    color-scheme: light;
+    button[data-set-theme="light"] {
+        display: none;
+    }
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    button[data-set-theme="dark"] {
+        display: none;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+body {
+    color: var(--fg-primary-color);
+}
+button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+button:focus {
+    outline: none;
+}
+input[type="text"],
+input[type="url"],
+input[type="password"],
+textarea {
+    font-size: 16px;
+}
+.alert {
+    background: #ced;
+    border: 1px solid #acc;
+}
+.alert.alert-err {
+    background-color: #ffdfdf
+}
+.unread {
+    color: #b41;
+}
+
+label {
+    cursor: pointer;
+}
+
+a.link.internal {
+    color: var(--nav-fg-color);
+    &:visited {
+        color: var(--nav-fg-color);
+    }
+}

@@ -1,9 +1,11 @@
 <div #popup_header .pa2>
   <div .fl>
-    <a .link href="@{HomeR}">Espial
+    <a .link .internal href="@{HomeR}">Espial
     $maybe userName <- musername
       - (#{userName})
-  <div .fr>
+  <div .fr.flex.items-center>
+    <button data-set-theme="light" class="br-100 hover-bg-blue">🌞</button>
+    <button data-set-theme="dark" class="br-100 hover-bg-blue">🌛</button>
     $maybe userName <- musername
       <a .link.logout-btn href="@{AuthR LogoutR}">
         [log out]

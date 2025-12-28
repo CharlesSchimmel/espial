@@ -105,7 +105,7 @@ addbmark b' =
              [ td_ [ label [ for "title" ] [ text "title" ] ]
              , td [class_ "flex"]
                   [ input [ type_ InputText , id "title", class_ "w-100 mv1 flex-auto" , name "title" , value (edit_bm.title) , onValueChange (editField Etitle)]
-                  , button [ disabled s.loading, type_ ButtonButton, onClick \_ -> BLookupTitle, class_ ("ml2 input-reset ba b--navy pointer f6 di dim pa1 ma1 mr0 " <> guard s.loading "bg-light-silver") ] [ text "fetch" ]
+                  , button [ disabled s.loading, type_ ButtonButton, onClick \_ -> BLookupTitle, class_ ("ml2 input-reset ba b--moon-gray pointer f6 di dim pa1 ma1 mr0 bg-near-white dark-gray" <> guard s.loading "bg-gray loading") ] [ text "fetch" ]
                   ]
              ]
            , tr_
@@ -130,7 +130,7 @@ addbmark b' =
              ]
            , tr_
              [ td_ [ ]
-             , td_ [ input [ type_ InputSubmit , class_ "ph3 pv2 input-reset black ba b--navy bg-transparent pointer f6 dib mt1 dim"
+             , td_ [ input [ type_ InputSubmit , class_ "ph3 pv2 input-reset dark-gray ba b--moon-gray bg-near-white pointer f6 dib mt1 dim"
                            , value (if bm.bid > 0 then "update bookmark" else "add bookmark") ] ]
              ]
            ]

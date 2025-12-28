@@ -19,6 +19,7 @@ getAddViewR = do
   let renderEl = "addForm" :: Text
 
   popupLayout do
+    setTitle "Espial - Add URL"
     toWidget [whamlet|
       <div id="#{ renderEl }">
     |]
@@ -30,6 +31,8 @@ getAddViewR = do
         import { renderAddForm } from '@{StaticR js_app_min_js}'
         renderAddForm('##{renderEl}')(app.dat.bmark)();
     |]
+    colorSchemeWidget
+
 
 bookmarkFormUrl :: Handler BookmarkForm
 bookmarkFormUrl = do

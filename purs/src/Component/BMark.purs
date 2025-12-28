@@ -135,9 +135,9 @@ bmark b' =
                              , href (linkToFilterTag tag) ]
                              [ text tag ])
                 (S.split (Pattern " ") bm.tags)
-              
-        , a [ class_ "link f7 dib gray w4", href (linkToFilterSingle bm.slug), title shdatetime ]
-          [ text shdate ]
+        , div [ class_ "created-at"] [
+            a [ class_ "link f7 dib gray w4", href (linkToFilterSingle bm.slug), title shdatetime ] [ text shdate ]
+        ]
 
         -- links
         , whenH app.dat.isowner $ \_ ->
@@ -172,7 +172,7 @@ bmark b' =
          , div [class_ "flex"]
                [input [ type_ InputText , class_ "title w-100 mb2 pt1 edit_form_input" , name "title"
                       , value (edit_bm.title) , onValueChange (editField Etitle) ]
-               , button [ disabled s.loading, type_ ButtonButton, onClick \_ -> BLookupTitle, class_ ("ml1 pa1 mb2 dark-gray ba b--moon-gray bg-near-white pointer rdim f7 " <> guard s.loading "bg-light-silver") ] [ text "fetch" ]
+               , button [ disabled s.loading, type_ ButtonButton, onClick \_ -> BLookupTitle, class_ ("ml2 input-reset ba b--moon-gray pointer f6 di dim pa1 ma1 mr0 bg-near-white dark-gray" <> guard s.loading "bg-gray loading") ] [ text "fetch" ]
                ]
          , div_ [ text "description" ]
          , textarea [ class_ "description w-100 mb1 pt1 edit_form_input" , name "description", rows 5

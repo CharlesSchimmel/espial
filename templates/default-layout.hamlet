@@ -12,6 +12,8 @@
                
           <!-- <div #timer>#{pageLoadTime} s -->
       <div .top_menu.fr>
+        <button data-set-theme="light" class="br-100 hover-bg-blue">🌞</button>
+        <button data-set-theme="dark" class="br-100 hover-bg-blue">🌛</button>
 
         $maybe userName <- musername
           <a .link href="@?{(AddViewR, [("next","back")])}">add url&nbsp;&nbsp;

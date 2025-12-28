@@ -102,6 +102,7 @@ instance Yesod App where
             addAppScripts
             addStylesheet (StaticR css_tachyons_min_css)
             addStylesheet (StaticR css_main_css)
+            colorSchemeWidget
             $(widgetFile "default-layout")
         withUrlRenderer $(hamletFile "templates/default-layout-wrapper.hamlet")
 
@@ -266,3 +267,53 @@ instance HasHttpManager App where
 unsafeHandler :: App -> Handler a -> IO a
 unsafeHandler = Unsafe.fakeHandlerGetLogger appLogger
 
+colorSchemeWidget :: Widget
+colorSchemeWidget =
+    toWidget [hamlet|
+      <script type="module">
+        const lightModeBtn = document.querySelector(`[data-set-theme='light']`);
+        const darkModeBtn = document.querySelector(`[data-set-theme='dark']`);
+        const html = document.documentElement;
+
+        const setTheme = (theme) => {
+          // Clear all custom classes and attributes
+          document.documentElement.removeAttribute('data-theme');
+
+          if (theme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+          } else {
+            html.setAttribute('data-theme', 'light');
+          }
+
+          localStorage.setItem('theme', theme);
+        };
+
+        const loadTheme = () => {
+          const savedTheme = localStorage.getItem('theme');
+
+          // If the user has changed their browser/device preference, we should respect that (ex: automatic day/night mode)
+          const previouslyPreferredTheme = localStorage.getItem('preferred-theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          const currentlyPreferredTheme = prefersDark ? 'dark' : prefersLight ? 'light' : undefined;
+          const userHasChangedPreference = previouslyPreferredTheme !== currentlyPreferredTheme;
+
+          localStorage.setItem('preferred-theme', currentlyPreferredTheme);
+
+          if (savedTheme && !userHasChangedPreference) {
+            setTheme(savedTheme);
+          } else if (prefersDark) {
+            setTheme('dark');
+          } else {
+            setTheme('light');
+          }
+        };
+
+        // Event listeners for theme buttons
+        lightModeBtn.addEventListener('click', () => setTheme('light'));
+        darkModeBtn.addEventListener('click', () => setTheme('dark'));
+
+        // Load the theme when the page loads
+        loadTheme();
+
+    |]

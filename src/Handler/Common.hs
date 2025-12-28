@@ -67,4 +67,3 @@ getTagCloudMode isowner tags = do
                     Just (TagCloudModeRelated e _) -> TagCloudModeTop e 200
                     Just m -> m
 
-
