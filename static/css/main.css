@@ -1,12 +1,52 @@
 html {
+    @import url('common.css');
+
     height: 102%;
+    color-scheme: light dark;
+
+    --light-bg-primary-color: #fff;
+    --light-bg-primary-border-color: hsl(from var(--light-bg-primary-color) h s calc(l * 0.85));
+    --dark-bg-primary-color: #000;
+    --dark-bg-primary-border-color: hsl(from var(--light-bg-primary-color) h s calc(l * 1.2));
+
+    --bg-primary-color: light-dark(var(--light-bg-primary-color), var(--dark-bg-primary-color));
+    --bg-primary-border-color: light-dark(var(--light-bg-primary-border-color), var(--dark-bg-primary-border-color));
+
+    --light-bg-secondary-color: #ddd;
+    --light-bg-secondary-border-color: hsl(from var(--light-bg-secondary-color) h s calc(l * 0.7));
+    --dark-bg-secondary-color: #333;
+    --dark-bg-secondary-border-color: hsl(from var(--light-bg-secondary-color) h s calc(l * 1.3));
+
+
+    --bg-secondary-color: light-dark(var(--light-bg-secondary-color), var(--dark-bg-secondary-color));
+    --bg-secondary-border-color: light-dark(var(--light-bg-secondary-border-color), var(--dark-bg-secondary-border-color));
+
+    /*
+    background: #ff8;
+    color: blue;
+    */
+    --light-nav-active-bg-color: #ff8;
+    --dark-nav-active-bg-color: hsl(from var(--light-nav-active-bg-color) h calc(s * 0.5) calc(l * 0.5));
+    --nav-active-bg-color: light-dark( var(--light-nav-active-bg-color), var(--dark-nav-active-bg-color));
+
+    --light-nav-fg-color: blue;
+    --dark-nav-fg-color: hsl(from var(--light-nav-fg-color) h calc(s * 0.85) calc(l * 1.25));
+    --nav-fg-color: light-dark( var(--light-nav-fg-color), var(--dark-nav-fg-color));
+
+    --nav-active-fg-color: var(--nav-fg-color);
+
+    --light-fg-primary-color: #333;
+    --dark-fg-primary-color: #ddd;
+    --fg-primary-color: light-dark(var(--light-fg-primary-color), var(--dark-fg-primary-color));
 }
 
 body {
     height: 102%;
     word-wrap: break-word;
+    color: var(--fg-primary-color);
 }
 
+/*
 button {
     background: none;
     border: none;
@@ -22,15 +62,16 @@ button:focus {
     display: none !important;
 }
 
-input::placeholder {
-    color: lightgray;
-}
-
 input[type="text"],
 input[type="url"],
 input[type="password"],
 textarea {
     font-size: 16px;
+}
+*/
+
+input::placeholder {
+    color: lightgray;
 }
 
 .queryInput {
@@ -65,9 +106,11 @@ textarea {
     height: 20px;
     fill: currentColor;
 }
+/*
 label {
     cursor: pointer;
 }
+*/
 .close-x-wrap {
     float: left;
     width: 17px;
@@ -76,6 +119,7 @@ label {
     position: relative;
     right: 2px;
 }
+
 .close-x {
     stroke: gray;
     fill: transparent;
@@ -124,12 +168,17 @@ label {
 }
 
 .private {
-    background: #ddd;
-    border: 1px solid #d1d1d1;
+    background: var(--bg-secondary-color);
+    border: var(--bg-secondary-border-color);
 }
+
+/*
 .unread {
     color: #b41;
+
 }
+*/
+
 .mark_read {
     color: #a81;
 }
@@ -140,37 +189,47 @@ label {
 
 .top_menu {
     margin-top: 6px;
+    a.link {
+        color: var(--nav-fg-color);
+        &:hover {
+            color: hsl(from var(--nav-fg-color) h calc(s * 0.2) calc(l * 1.5))
+        }
+    }
 }
-.top_menu a {
-    color: blue;
-}
+
 .bookmarklet {
     padding: 1px 2px 0px 2px;
 }
 
 .alert {
+    /*
     background: #ced;
     border: 1px solid #acc;
+    */
     margin-bottom: 5px;
     padding: 2px;
 }
+/*
 .alert.alert-err {
     background-color: #ffdfdf
 }
+*/
 
 .edit_bookmark_form {
     color: #888;
 }
 .edit_bookmark_form input {
-    border: 1px solid #ddd;
+    border: var(--bg-secondary-outline-color);
 }
 .edit_bookmark_form textarea {
-    border: 1px solid #ddd;
+    border: var(--bg-secondary-outline-color);
 }
 
 .nav-active {
-    background: #ff8;
-    color: blue;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+    background: var(--nav-active-bg-color);
+    color: var(--nav-active-fg-color);
 }
 
 /* mobile device */
@@ -232,4 +291,19 @@ pre {
 
 #content:not([view-rendered]) .view-delay {
     display: none !important;
+}
+
+#logo {
+    a.link {
+        color: var(--nav-fg-color);
+        &:visited {
+            color: var(--nav-fg-color);
+        }
+    }
+}
+a.link.username {
+    color: var(--nav-fg-color);
+    &:visited {
+        color: var(--nav-fg-color);
+    }
 }

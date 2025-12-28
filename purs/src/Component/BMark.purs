@@ -128,7 +128,7 @@ bmark b' =
             , target "_blank", title "archive link"]
             [ if isJust (toMaybe bm.archiveUrl) then text "☑" else text "☐" ]
         , br_
-        , div [ class_ "description mt1 mid-gray" ] [ HH.slot _markdown unit Markdown.component bm.description absurd ]
+        , div [ class_ "description mt1" ] [ HH.slot _markdown unit Markdown.component bm.description absurd ]
         , div [ class_ "tags" ] $
               whenA (not (S.null bm.tags)) $ \_ ->
                 map (\tag -> a [ class_ ("link tag mr1" <> guard (S.take 1 tag == ".") " private")
@@ -161,7 +161,7 @@ bmark b' =
        
 
      display_edit _ =
-       div [ class_ "edit_bookmark_form pa2 pt0 bg-white" ] $
+       div [ class_ "edit_bookmark_form pa2 pt0" ] $
        [ whenH (isJust apiError)
               (alert_notification (fromMaybe "" apiError))
        , form [ onSubmit BEditSubmit ]

@@ -6,7 +6,7 @@ $maybe route <- mroute
       <div .di>
         <div .fl.pr3.dib.mb2>
           <b>
-            <a .link href="@{UserR unamep}">#{uname}
+            <a .link.username href="@{UserR unamep}">#{uname}
             $forall tag <- pathtags
               \  + #
               <a .link href="@{UserTagsR unamep (TagsP [tag])}">#{tag}
@@ -14,7 +14,7 @@ $maybe route <- mroute
           <span .f7.silver>#{bcount}</span>
         $if isowner
           <div .fl.pr3.dib.mb2>
-            <a .link.silver.hover-blue :isAll:.nav-active 
+            <a .nav.link.silver.hover-blue :isAll:.nav-active 
                href="@{UserR unamep}">all
             ‧  
             <a .link.silver.hover-blue :sharedp == SharedPrivate:.nav-active 
